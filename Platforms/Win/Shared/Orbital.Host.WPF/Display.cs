@@ -64,8 +64,8 @@ namespace Orbital.Host.WPF
 		}
 
 		[UnmanagedFunctionPointer(CallingConvention.StdCall)]
-		private delegate BOOL MonitorenumprocDelegate(HMONITOR hmonitor, HDC hdc, ref Windows.RECT rect, LPARAM data);
-		private unsafe static BOOL Monitorenumproc(HMONITOR hMonitor, HDC hdc, ref Windows.RECT rect, LPARAM data)
+		private delegate BOOL MonitorenumprocDelegate(HMONITOR hmonitor, HDC hdc, ref OS.Win.Windows.RECT rect, LPARAM data);
+		private unsafe static BOOL Monitorenumproc(HMONITOR hMonitor, HDC hdc, ref OS.Win.Windows.RECT rect, LPARAM data)
 		{
 			var getDisplaysData = (GetDisplayData*)data.ToPointer();
 			int count = getDisplaysData->count;
